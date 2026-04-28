@@ -421,6 +421,90 @@
     font-size: 12px;
   }
 
+  /* ---------- CAREER ---------- */
+  .career-timeline {
+    margin-top: 28px;
+    border-top: 1px solid var(--rule-2);
+    padding-top: 0;
+  }
+  .career-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-top: 36px;
+  }
+  @media (max-width: 1100px) {
+    .career-grid { grid-template-columns: repeat(2, 1fr); gap: 48px 32px; }
+  }
+  @media (max-width: 600px) {
+    .career-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .career-chapter { position: relative; }
+  .career-chapter::before {
+    content: '';
+    position: absolute;
+    top: -41px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  @media (max-width: 1100px) {
+    .career-chapter::before { display: none; }
+  }
+  .career-dates {
+    font-size: 11px;
+    color: var(--muted-2);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .career-dates em { font-style: normal; color: var(--accent); }
+  .career-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--fg);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .career-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .career-loc {
+    font-size: 11px;
+    color: var(--muted-2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .career-desc {
+    font-size: 13.5px;
+    color: var(--fg-dim);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .career-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .career-stat {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 12.5px;
+  }
+  .career-stat .stat-num {
+    color: var(--accent);
+    font-style: italic;
+    min-width: 64px;
+    font-weight: 500;
+  }
+  .career-stat .stat-lbl {
+    color: var(--muted-2);
+    letter-spacing: 0.02em;
+  }
+
   /* ---------- NOTES ---------- */
   .notes-list {
     border-top: 1px solid var(--rule);
@@ -807,6 +891,95 @@
   }
   .closing-note a { color: var(--accent); }
 
+  /* tall architecture diagram override */
+  .schematic-svg.tall {
+    height: auto;
+    width: 100%;
+    aspect-ratio: 720 / 880;
+    max-height: 880px;
+  }
+  @media (max-width: 600px) {
+    .schematic-svg.tall { aspect-ratio: 360 / 1080; }
+  }
+
+  /* Slack-style conversation cards */
+  .slack-conv {
+    border: 1px solid var(--rule);
+    background: rgba(19,20,29,0.5);
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .slack-conv + .slack-conv { margin-top: 16px; }
+  .slack-msg {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .slack-msg + .slack-msg {
+    border-top: 1px dashed var(--rule);
+    padding-top: 14px;
+    margin-top: 6px;
+  }
+  .slack-avatar {
+    width: 32px; height: 32px;
+    border: 1px solid var(--rule-2);
+    background: rgba(167,139,250,0.04);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--muted-2);
+    flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  .slack-avatar.bot {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(167,139,250,0.1);
+  }
+  .slack-body { flex: 1; min-width: 0; }
+  .slack-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .slack-name { color: var(--fg); font-weight: 500; font-size: 13.5px; letter-spacing: 0.02em; }
+  .slack-tag {
+    display: inline-block;
+    font-size: 8.5px;
+    padding: 1px 5px;
+    background: var(--accent);
+    color: #0c0d14;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+  .slack-time { font-size: 11px; color: var(--muted-2); letter-spacing: 0.04em; }
+  .slack-text {
+    color: var(--fg-dim);
+    font-size: 14px;
+    line-height: 1.6;
+    word-wrap: break-word;
+  }
+  .slack-text em { color: var(--accent); font-style: italic; }
+  .slack-text .placeholder {
+    color: var(--muted-2);
+    font-size: 0.92em;
+    letter-spacing: 0.02em;
+  }
+  .slack-text + .slack-text { margin-top: 8px; }
+  .slack-table {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-left: 1px solid var(--accent-soft);
+    background: rgba(167,139,250,0.03);
+    font-size: 12px;
+    color: var(--muted-2);
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
   .inline-link {
     color: var(--accent);
     border-bottom: 1px solid var(--accent-soft);
@@ -826,8 +999,9 @@
     <div class="navlinks" id="navlinks">
       <a href="#work" data-anchor="work"><span class="num">01</span>Work</a>
       <a href="#about" data-anchor="about"><span class="num">02</span>About</a>
-      <a href="#notes" data-anchor="notes"><span class="num">03</span>Notes</a>
-      <a href="#contact" class="nav-contact" data-anchor="contact"><span class="num">04</span>Contact</a>
+      <a href="#career" data-anchor="career"><span class="num">03</span>Career</a>
+      <a href="#notes" data-anchor="notes"><span class="num">04</span>Notes</a>
+      <a href="#contact" class="nav-contact" data-anchor="contact"><span class="num">05</span>Contact</a>
     </div>
   </div>
 </nav>
@@ -843,48 +1017,36 @@ const WORK = [
     titleHTML: 'Dex<em>pert</em>',
     titlePlain: 'Dexpert',
     short: 'Dex<em>pert</em>',
-    desc: "Slack-native multi-agent assistant used daily by 25+ at Dexerto. Hybrid query router, category-based context injection, 18 backend functions. Token spend per query down 80%+.",
-    metric: '↓ 80% TOKENS',
+    desc: "Slack-native multi-agent assistant used daily by a 100+ person team at Dexerto. Solves data problems, builds automated reports, and supports every department from sales to editorial. Token spend per query down 85%+.",
+    metric: '↓ 85% TOKENS',
     status: 'LIVE',
     minRead: '6',
     motif: 'wave',
-    floatPos: { top: '4%', right: '36%', rot: -2 },
+    floatPos: { top: '6%', right: '32%', rot: -2 },
   },
   {
     slug: 'commercial-real-estate',
     titleHTML: 'Commercial <em>Real Estate</em>',
     titlePlain: 'Commercial Real Estate',
     short: 'Commercial <em>RE</em>',
-    desc: "Operational agents for my uncle Steve's CRE company — tenant management, invoicing cycles, billing follow-up, accounting reconciliation.",
+    desc: "Operational agents for my uncle Steve's commercial real estate portfolio — 10 properties across the Northeast, all small-business tenants. Tenant management plus the building-side work: finances, tax, vendors, analytics.",
     metric: 'IN DEPLOYMENT',
     status: 'IN DEPLOYMENT',
     minRead: '4',
     motif: 'grid',
-    floatPos: { top: '20%', right: '4%', rot: 1 },
-  },
-  {
-    slug: 'rooter-man',
-    titleHTML: 'Rooter <em>Man</em>',
-    titlePlain: 'Rooter Man',
-    short: 'Rooter <em>Man</em>',
-    desc: "Same operational scaffolding as the CRE work, with sales and lead-gen agents on top — qualifying calls, scheduling, recovering missed-call revenue.",
-    metric: 'IN DEPLOYMENT',
-    status: 'IN DEPLOYMENT',
-    minRead: '4',
-    motif: 'spiral',
-    floatPos: { top: '46%', right: '38%', rot: -1 },
+    floatPos: { top: '28%', right: '6%', rot: 1 },
   },
   {
     slug: 'night-manager',
     titleHTML: 'Night <em>Manager</em>',
     titlePlain: 'Night Manager',
     short: 'Night <em>Manager</em>',
-    desc: "An autonomous marketing OS I run on the side. Clients wake up to qualified leads each morning. Per-client engines, shared agent backbone.",
-    metric: 'LIVE · 9+ CLIENTS',
+    desc: "An autonomous marketing OS I run on the side. Launched February 2026, now serving 9+ small businesses. Clients receive a qualified lead batch by email each morning. 2.3M+ leads scanned and qualified to date.",
+    metric: '2.3M LEADS',
     status: 'LIVE',
     minRead: '5',
     motif: 'constellation',
-    floatPos: { top: '60%', right: '6%', rot: 2 },
+    floatPos: { top: '56%', right: '24%', rot: 2 },
   },
 ];
 
@@ -954,17 +1116,17 @@ const CASE_STUDIES = {
     meta: [
       ['ROLE', 'Sr Manager · AI &amp; Data'],
       ['ORG', 'Dexerto'],
-      ['STATUS', 'Live · 25+ daily users'],
+      ['STATUS', 'Live · 100+ team using daily'],
       ['YEARS', '2024 → ongoing'],
     ],
     body: `
-      <p class="lede">Dexpert is the internal AI assistant I built and run at Dexerto. It started as a Slack bot answering basic data questions and grew into a multi-agent system that handles campaign reporting, audience analytics, content search across <strong>36K+ social posts and 53K+ articles</strong>, deal pipeline tracking, and a growing list of board automations.</p>
+      <p class="lede">Dexpert is the internal AI platform I built and run at Dexerto. It started as a Slack bot answering basic data questions and grew into a multi-agent system used daily by a <strong>100+ person team across every department</strong> — sales, account management, creative strategy, editorial, finance, ops. It solves data problems, builds automated reports, runs scheduled jobs, and handles the kind of cross-system synthesis that used to take a person hours.</p>
 
       <div class="metric-grid">
-        <div class="metric"><span class="m-num">01</span><div class="m-val">25<em>+</em></div><div class="m-label">Daily users<br>3+ depts</div></div>
-        <div class="metric"><span class="m-num">02</span><div class="m-val">80<em>%</em></div><div class="m-label">Token spend<br>cut on routing</div></div>
-        <div class="metric"><span class="m-num">03</span><div class="m-val">21</div><div class="m-label">Query<br>categories</div></div>
-        <div class="metric"><span class="m-num">04</span><div class="m-val">18</div><div class="m-label">Supabase<br>edge fns</div></div>
+        <div class="metric"><span class="m-num">01</span><div class="m-val">100<em>+</em></div><div class="m-label">Team using<br>daily</div></div>
+        <div class="metric"><span class="m-num">02</span><div class="m-val">85<em>%</em></div><div class="m-label">Token spend<br>cut on routing</div></div>
+        <div class="metric"><span class="m-num">03</span><div class="m-val">20<em>+</em></div><div class="m-label">Atomic skills<br>multi-use tools</div></div>
+        <div class="metric"><span class="m-num">04</span><div class="m-val">24<em>/</em>7</div><div class="m-label">Always-on<br>reactive + proactive</div></div>
       </div>
 
       <div class="section-rule"><span class="num">§ 01</span><span>The problem</span></div>
@@ -974,84 +1136,175 @@ const CASE_STUDIES = {
       <div class="section-rule"><span class="num">§ 02</span><span>Architecture</span></div>
       <h2>What I built</h2>
       <div class="schematic">
-        <span class="schematic-label"><strong>FIG.01</strong>system flow · slack → router → context → llm → edge fns</span>
-        <svg class="schematic-svg" viewBox="0 0 700 200" preserveAspectRatio="xMidYMid meet">
-          <!-- Slack input -->
-          <rect class="node" x="10" y="80" width="90" height="40"/>
-          <text x="55" y="98" text-anchor="middle">SLACK</text>
-          <text class="sub" x="55" y="112" text-anchor="middle">interface</text>
+        <span class="schematic-label"><strong>FIG.01</strong>system architecture · top-down flow · self-improving loops</span>
+        <svg class="schematic-svg tall" viewBox="0 0 720 880" preserveAspectRatio="xMidYMid meet">
+          <!-- 1. Reactive + Proactive Paths -->
+          <rect class="node" x="80" y="20" width="220" height="60"/>
+          <text x="190" y="44" text-anchor="middle">REACTIVE PATH</text>
+          <text class="sub" x="190" y="62" text-anchor="middle">slack message · @mentions</text>
+          <text class="sub" x="190" y="74" text-anchor="middle">interactive · per-user</text>
 
-          <!-- Router (hub) -->
-          <rect class="node-hub" x="150" y="60" width="120" height="80"/>
-          <text x="210" y="92" text-anchor="middle">ROUTER</text>
-          <text class="sub" x="210" y="106" text-anchor="middle">regex → learned</text>
-          <text class="sub" x="210" y="120" text-anchor="middle">→ llm fallback</text>
+          <rect class="node" x="420" y="20" width="220" height="60"/>
+          <text x="530" y="44" text-anchor="middle">PROACTIVE PATH</text>
+          <text class="sub" x="530" y="62" text-anchor="middle">scheduled cron jobs</text>
+          <text class="sub" x="530" y="74" text-anchor="middle">overnight + daily</text>
 
-          <!-- 21 categories cluster -->
-          <rect class="node" x="320" y="20" width="120" height="40"/>
-          <text x="380" y="38" text-anchor="middle">21 CATEGORIES</text>
-          <text class="sub" x="380" y="52" text-anchor="middle">context injection</text>
+          <line class="flow" x1="190" y1="80" x2="320" y2="125"/>
+          <line class="flow" x1="530" y1="80" x2="400" y2="125"/>
 
-          <!-- LLM call -->
-          <rect class="node-hub" x="320" y="80" width="120" height="40"/>
-          <text x="380" y="98" text-anchor="middle">LLM CALL</text>
-          <text class="sub" x="380" y="112" text-anchor="middle">lean payload</text>
+          <!-- 2. Gateway -->
+          <rect class="node-hub" x="240" y="125" width="240" height="55"/>
+          <text x="360" y="150" text-anchor="middle">GATEWAY</text>
+          <text class="sub" x="360" y="166" text-anchor="middle">orchestration · runtime · auth</text>
 
-          <!-- Audit loop -->
-          <rect class="node" x="320" y="140" width="120" height="40"/>
-          <text x="380" y="158" text-anchor="middle">SELF-AUDIT</text>
-          <text class="sub" x="380" y="172" text-anchor="middle">weekly · log scan</text>
+          <line class="flow-strong" x1="360" y1="180" x2="360" y2="220"/>
+          <circle class="dot" cx="360" cy="220" r="2.5"/>
 
-          <!-- Edge fns -->
-          <rect class="node" x="490" y="20" width="200" height="40"/>
-          <text x="590" y="38" text-anchor="middle">18 SUPABASE EDGE FNS</text>
-          <text class="sub" x="590" y="52" text-anchor="middle">campaign · content · audience</text>
+          <!-- 3. Context Injection -->
+          <rect class="node" x="60" y="220" width="600" height="80"/>
+          <text x="360" y="244" text-anchor="middle">CONTEXT INJECTION</text>
+          <text class="sub" x="160" y="270" text-anchor="middle">workspace files</text>
+          <text class="sub" x="160" y="284" text-anchor="middle">always-loaded</text>
+          <text class="sub" x="360" y="270" text-anchor="middle">category blocks</text>
+          <text class="sub" x="360" y="284" text-anchor="middle">per-query</text>
+          <text class="sub" x="560" y="270" text-anchor="middle">team overlay</text>
+          <text class="sub" x="560" y="284" text-anchor="middle">per-user</text>
+          <line class="flow" x1="220" y1="260" x2="220" y2="290" stroke-dasharray="2,3"/>
+          <line class="flow" x1="500" y1="260" x2="500" y2="290" stroke-dasharray="2,3"/>
 
-          <!-- MCP servers -->
-          <rect class="node" x="490" y="80" width="200" height="40"/>
-          <text x="590" y="98" text-anchor="middle">MCP SERVERS</text>
-          <text class="sub" x="590" y="112" text-anchor="middle">slack · gws · playwright</text>
+          <line class="flow-strong" x1="360" y1="300" x2="360" y2="340"/>
+          <circle class="dot" cx="360" cy="340" r="2.5"/>
 
-          <!-- Research feed -->
-          <rect class="node" x="490" y="140" width="200" height="40"/>
-          <text x="590" y="158" text-anchor="middle">RESEARCH FEED</text>
-          <text class="sub" x="590" y="172" text-anchor="middle">daily · model + framework</text>
+          <!-- 4. Hybrid Router -->
+          <rect class="node-hub" x="160" y="340" width="400" height="100"/>
+          <text x="360" y="366" text-anchor="middle">HYBRID ROUTER</text>
+          <text class="sub" x="360" y="388" text-anchor="middle">tier 1 — regex (fastest, free)</text>
+          <text class="sub" x="360" y="406" text-anchor="middle">tier 2 — learned patterns</text>
+          <text class="sub" x="360" y="424" text-anchor="middle">tier 3 — llm fallback (rare)</text>
 
-          <!-- flow lines -->
-          <line class="flow-strong" x1="100" y1="100" x2="150" y2="100"/>
-          <line class="flow-strong" x1="270" y1="100" x2="320" y2="100"/>
-          <line class="flow" x1="270" y1="80" x2="320" y2="40"/>
-          <line class="flow" x1="270" y1="120" x2="320" y2="160"/>
-          <line class="flow-strong" x1="440" y1="100" x2="490" y2="100"/>
-          <line class="flow" x1="440" y1="40" x2="490" y2="40"/>
-          <line class="flow" x1="440" y1="160" x2="490" y2="160"/>
-          <!-- audit feedback loop -->
-          <path class="flow" d="M 320 170 Q 200 200 200 140"/>
+          <line class="flow-strong" x1="360" y1="440" x2="360" y2="480"/>
+          <circle class="dot" cx="360" cy="480" r="2.5"/>
 
-          <!-- arrowhead dots -->
-          <circle class="dot" cx="148" cy="100" r="2"/>
-          <circle class="dot" cx="318" cy="100" r="2"/>
-          <circle class="dot" cx="488" cy="100" r="2"/>
-          <circle class="dot" cx="488" cy="40" r="2"/>
-          <circle class="dot" cx="488" cy="160" r="2"/>
+          <!-- 5. Atomic Skills -->
+          <rect class="node" x="60" y="480" width="600" height="90"/>
+          <text x="360" y="506" text-anchor="middle">ATOMIC SKILLS</text>
+          <text class="sub" x="360" y="524" text-anchor="middle">multi-use tools selected by intent, not department</text>
+          <text class="sub" x="160" y="552" text-anchor="middle">mcp servers</text>
+          <text class="sub" x="160" y="566" text-anchor="middle">slack · gws · playwright</text>
+          <text class="sub" x="360" y="552" text-anchor="middle">edge functions</text>
+          <text class="sub" x="360" y="566" text-anchor="middle">data · search · pipeline</text>
+          <text class="sub" x="560" y="552" text-anchor="middle">scripts + cron</text>
+          <text class="sub" x="560" y="566" text-anchor="middle">enrichers · automations</text>
+
+          <line class="flow-strong" x1="360" y1="570" x2="360" y2="610"/>
+          <circle class="dot" cx="360" cy="610" r="2.5"/>
+
+          <!-- 6. Data Layer -->
+          <rect class="node" x="60" y="610" width="600" height="80"/>
+          <text x="360" y="634" text-anchor="middle">DATA LAYER</text>
+          <text class="sub" x="160" y="660" text-anchor="middle">campaign data</text>
+          <text class="sub" x="160" y="674" text-anchor="middle">live + historical</text>
+          <text class="sub" x="360" y="660" text-anchor="middle">content corpus</text>
+          <text class="sub" x="360" y="674" text-anchor="middle">social + articles</text>
+          <text class="sub" x="560" y="660" text-anchor="middle">performance + logs</text>
+          <text class="sub" x="560" y="674" text-anchor="middle">audience · revenue</text>
+
+          <line class="flow-strong" x1="360" y1="690" x2="360" y2="730"/>
+          <circle class="dot" cx="360" cy="730" r="2.5"/>
+
+          <!-- 7. Outputs -->
+          <rect class="node-hub" x="160" y="730" width="400" height="60"/>
+          <text x="360" y="756" text-anchor="middle">OUTPUTS</text>
+          <text class="sub" x="360" y="774" text-anchor="middle">slack reply · asana task · email · system report</text>
+
+          <!-- 8. Self-improving loops (right side, parallel to router/skills) -->
+          <rect class="node" x="40" y="820" width="640" height="48"/>
+          <text x="360" y="842" text-anchor="middle">SELF-IMPROVING LOOPS</text>
+          <text class="sub" x="360" y="858" text-anchor="middle">research feed · self-audit · classifier trainer · memory extractor</text>
+
+          <!-- feedback arrows from loops back into router and skills -->
+          <path class="flow" d="M 110 820 Q 90 700 90 460 Q 90 390 160 390" stroke-dasharray="3,3"/>
+          <path class="flow" d="M 610 820 Q 640 720 640 525 Q 640 510 660 510" stroke-dasharray="3,3"/>
+          <text class="sub" x="60" y="710" text-anchor="middle" transform="rotate(-90 60 710)">promotes patterns</text>
+          <text class="sub" x="700" y="710" text-anchor="middle" transform="rotate(90 700 710)">surfaces failures · captures memory</text>
         </svg>
       </div>
       <ul>
         <li><strong>Slack-native interface.</strong> The team already lives there. No new tab, no new login, no new habit to form.</li>
-        <li><strong>Hybrid query router.</strong> Regex first, then learned patterns, LLM fallback for novel queries. <em>Cut token spend ~80% on routing alone.</em></li>
-        <li><strong>Category-based context injection.</strong> Each query is routed to one of 21 categories; only the relevant context block loads into the LLM call. No 50K-token system prompts.</li>
-        <li><strong>Backend = 18 Supabase edge functions.</strong> One per query domain — campaign data, content search, audience analytics. Complexity lives server-side; the LLM just constructs simple URLs.</li>
-        <li><strong>Self-improvement loops.</strong> A daily research feed monitors model and framework releases. A weekly self-audit analyzes query logs for failure patterns and unclassified queries.</li>
-        <li><strong>MCP server orchestration.</strong> Slack, Google Workspace, and Playwright (for scraping the embedded dashboards no one provides an API for).</li>
+        <li><strong>Hybrid query router.</strong> Regex first, then learned patterns, LLM fallback for novel queries. <em>Cut token spend ~85% on routing alone.</em></li>
+        <li><strong>Category-based context injection.</strong> Each query is routed by intent and only the relevant context block loads into the LLM call. No 50K-token system prompts.</li>
+        <li><strong>Backend = a fleet of edge functions.</strong> One per query domain — campaign data, content search, audience analytics, finance, AdOps. Complexity lives server-side; the LLM just constructs simple URLs.</li>
+        <li><strong>Self-improving loops.</strong> A daily research feed monitors model and framework releases. A weekly self-audit analyzes query logs for failure patterns and unclassified queries. Patterns get promoted automatically; a memory extractor pulls user corrections out of conversations.</li>
+        <li><strong>MCP server orchestration.</strong> Slack, Google Workspace, and Playwright — the last one for scraping the embedded dashboards no one provides an API for.</li>
       </ul>
 
-      <div class="section-rule"><span class="num">§ 03</span><span>Where it landed</span></div>
+      <div class="section-rule"><span class="num">§ 03</span><span>What it looks like in practice</span></div>
+      <h2>What it looks like in practice</h2>
+      <p>A few representative interactions from the team — abstracted to remove client and campaign names.</p>
+
+      <div class="slack-conv">
+        <div class="slack-msg">
+          <div class="slack-avatar">SL</div>
+          <div class="slack-body">
+            <div class="slack-meta"><span class="slack-name">Sales Lead</span><span class="slack-time">12:11 PM</span></div>
+            <div class="slack-text">@dexpert can you grab audience data (top 10 by CTR) for our recent <span class="placeholder">[Game Studio]</span> campaign?</div>
+          </div>
+        </div>
+        <div class="slack-msg">
+          <div class="slack-avatar bot">DX</div>
+          <div class="slack-body">
+            <div class="slack-meta"><span class="slack-name">Dexpert</span><span class="slack-tag">APP</span><span class="slack-time">12:11 PM</span></div>
+            <div class="slack-text">Pulled audience performance — 10 top segments by CTR below. Notable: <em>[Segment A]</em> outperformed at 0.42% (vs 0.18% benchmark).</div>
+            <div class="slack-table">| Segment             | Imps   | Clicks | CTR   |
+| ------------------- | ------ | ------ | ----- |
+| [Segment A]         | 2.73M  |  9,423 | 0.42% |
+| [Segment B]         | 3.90M  |  8,761 | 0.31% |
+| [Segment C]         | 2.00M  |  5,514 | 0.28% |</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slack-conv">
+        <div class="slack-msg">
+          <div class="slack-avatar">AM</div>
+          <div class="slack-body">
+            <div class="slack-meta"><span class="slack-name">Account Manager</span><span class="slack-time">10:53 AM</span></div>
+            <div class="slack-text">@dexpert looking for audience insights for our <span class="placeholder">[Public Sector]</span> campaign (Dec–Feb). Most curious which audiences drove high CTRs.</div>
+          </div>
+        </div>
+        <div class="slack-msg">
+          <div class="slack-avatar bot">DX</div>
+          <div class="slack-body">
+            <div class="slack-meta"><span class="slack-name">Dexpert</span><span class="slack-tag">APP</span><span class="slack-time">10:54 AM</span></div>
+            <div class="slack-text">Pulled the campaign data. Top by CTR: <em>[Segment X]</em> 0.51%, <em>[Segment Y]</em> 0.43%, <em>[Segment Z]</em> 0.38%. The campaign overlaps significantly with <span class="placeholder">[Adjacent Brand]</span> — want me to compare audience performance across both?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slack-conv">
+        <div class="slack-msg">
+          <div class="slack-avatar">ED</div>
+          <div class="slack-body">
+            <div class="slack-meta"><span class="slack-name">Editor</span><span class="slack-time">9:22 AM</span></div>
+            <div class="slack-text">@dexpert have we posted about <span class="placeholder">[topic]</span> before?</div>
+          </div>
+        </div>
+        <div class="slack-msg">
+          <div class="slack-avatar bot">DX</div>
+          <div class="slack-body">
+            <div class="slack-meta"><span class="slack-name">Dexpert</span><span class="slack-tag">APP</span><span class="slack-time">9:22 AM</span></div>
+            <div class="slack-text">Yes — 4 articles in the past 12 months. Top performer: <em>[Article title]</em> at 382K page views. Also 28 social posts across platforms — top performer was a TikTok at 1.4M views.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-rule"><span class="num">§ 04</span><span>Where it landed</span></div>
       <h2>Where it landed</h2>
       <ul>
-        <li>25+ daily users across 3+ departments.</li>
+        <li>100+ team members using it daily, across every department from sales to editorial.</li>
         <li>Used for everything from <em>"have we posted about X"</em> to <em>"what's the audience overlap between these campaigns."</em></li>
-        <li>Replaced ~3 separate manual reporting workflows.</li>
-        <li>Token spend per query dropped <strong>80%+</strong> after the routing rewrite.</li>
+        <li>Replaced multiple manual reporting workflows that used to eat hours of each week.</li>
+        <li>Token spend per query dropped <strong>85%+</strong> after the routing rewrite.</li>
       </ul>
 
       <h2>What's interesting about it</h2>
@@ -1065,120 +1318,101 @@ const CASE_STUDIES = {
     title: 'Commercial <em>Real Estate</em>',
     sub: '',
     meta: [
-      ['CLIENT', "Steve's CRE company"],
-      ['ROLE', 'Independent · architect &amp; builder'],
+      ['CLIENT', "Steve's CRE portfolio"],
+      ['SCOPE', '10 properties · Northeast US'],
       ['STATUS', 'In active deployment'],
-      ['YEARS', '2025 → ongoing'],
+      ['YEARS', '2026 → ongoing'],
     ],
     body: `
-      <p class="lede">Operational agents for my uncle Steve's commercial real estate company. The focus is on the unsexy backbone — tenant management, invoicing cycles, billing follow-up, accounting reconciliation, and routine tenant communication.</p>
+      <p class="lede">Operational agents for my uncle Steve's commercial real estate company. Ten properties across the Northeast, all with small-business tenants. The work splits across two surfaces: <em>tenant-facing</em> (billing, communication, lease cycles) and <em>building-side</em> (finances, accounting, tax, vendor management, analytics). Same architectural principles as Dexpert — server-side complexity, lean LLM calls, agents that replace work rather than dashboard it.</p>
+
+      <div class="metric-grid">
+        <div class="metric"><span class="m-num">01</span><div class="m-val">10</div><div class="m-label">Properties<br>portfolio-wide</div></div>
+        <div class="metric"><span class="m-num">02</span><div class="m-val">NE</div><div class="m-label">Northeast US<br>regional focus</div></div>
+        <div class="metric"><span class="m-num">03</span><div class="m-val">2<em>×</em></div><div class="m-label">Surfaces<br>tenant + building</div></div>
+        <div class="metric"><span class="m-num">04</span><div class="m-val">SHARED</div><div class="m-label">Ops core<br>multi-property reuse</div></div>
+      </div>
+
+      <div class="section-rule"><span class="num">§ 01</span><span>The problem</span></div>
+      <h2>The problem</h2>
+      <p>A multi-property portfolio running on a mix of QuickBooks, email, phone calls, and a handful of SaaS tools — with no agent layer and almost no integration between them. Steve and his ops staff handle the work manually. The cost of each manual decision — late-fee chase, vendor approval, lease renewal nudge, tax-doc handoff — compounds across thousands of transactions per year. Steve asked me to come in and figure out where to put the agents.</p>
 
       <div class="schematic">
-        <span class="schematic-label"><strong>FIG.01</strong>agent topology · shared ops core, per-business surface</span>
+        <span class="schematic-label"><strong>FIG.01</strong>agent topology · shared ops core, two surfaces</span>
         <svg class="schematic-svg" viewBox="0 0 700 200" preserveAspectRatio="xMidYMid meet">
           <!-- Shared core -->
           <rect class="node-hub" x="260" y="75" width="180" height="50"/>
           <text x="350" y="96" text-anchor="middle">SHARED OPS CORE</text>
-          <text class="sub" x="350" y="112" text-anchor="middle">accounting · invoicing · billing</text>
+          <text class="sub" x="350" y="112" text-anchor="middle">accounting · ledger · ops</text>
 
-          <!-- CRE branch -->
-          <rect class="node" x="30" y="30" width="160" height="40"/>
-          <text x="110" y="48" text-anchor="middle">TENANT MGMT AGENT</text>
-          <text class="sub" x="110" y="62" text-anchor="middle">comms · lease cycle</text>
+          <!-- Tenant surface -->
+          <rect class="node" x="30" y="20" width="170" height="50"/>
+          <text x="115" y="42" text-anchor="middle">TENANT-FACING</text>
+          <text class="sub" x="115" y="56" text-anchor="middle">billing · comms</text>
+          <text class="sub" x="115" y="68" text-anchor="middle">lease cycles</text>
 
-          <rect class="node" x="30" y="130" width="160" height="40"/>
-          <text x="110" y="148" text-anchor="middle">MAINT TRIAGE</text>
-          <text class="sub" x="110" y="162" text-anchor="middle">requests · routing</text>
+          <!-- Building surface -->
+          <rect class="node" x="30" y="130" width="170" height="50"/>
+          <text x="115" y="152" text-anchor="middle">BUILDING-SIDE</text>
+          <text class="sub" x="115" y="166" text-anchor="middle">finances · tax</text>
+          <text class="sub" x="115" y="178" text-anchor="middle">vendors · analytics</text>
 
-          <!-- Recon -->
-          <rect class="node" x="510" y="30" width="160" height="40"/>
-          <text x="590" y="48" text-anchor="middle">QUICKBOOKS RECON</text>
-          <text class="sub" x="590" y="62" text-anchor="middle">automated</text>
+          <!-- Per-property agents -->
+          <rect class="node" x="510" y="20" width="170" height="50"/>
+          <text x="595" y="42" text-anchor="middle">PER-PROPERTY</text>
+          <text class="sub" x="595" y="56" text-anchor="middle">10 buildings</text>
+          <text class="sub" x="595" y="68" text-anchor="middle">shared backbone</text>
 
-          <rect class="node" x="510" y="130" width="160" height="40"/>
-          <text x="590" y="148" text-anchor="middle">FOLLOW-UP LOOP</text>
-          <text class="sub" x="590" y="162" text-anchor="middle">overdue · escalate</text>
+          <rect class="node" x="510" y="130" width="170" height="50"/>
+          <text x="595" y="152" text-anchor="middle">REPORTING</text>
+          <text class="sub" x="595" y="166" text-anchor="middle">cash flow · occupancy</text>
+          <text class="sub" x="595" y="178" text-anchor="middle">vendor spend</text>
 
-          <line class="flow-strong" x1="190" y1="50" x2="260" y2="90"/>
-          <line class="flow-strong" x1="190" y1="150" x2="260" y2="110"/>
-          <line class="flow-strong" x1="440" y1="90" x2="510" y2="50"/>
-          <line class="flow-strong" x1="440" y1="110" x2="510" y2="150"/>
+          <line class="flow-strong" x1="200" y1="45" x2="260" y2="90"/>
+          <line class="flow-strong" x1="200" y1="155" x2="260" y2="110"/>
+          <line class="flow-strong" x1="440" y1="90" x2="510" y2="45"/>
+          <line class="flow-strong" x1="440" y1="110" x2="510" y2="155"/>
 
           <circle class="dot" cx="260" cy="90" r="2"/>
           <circle class="dot" cx="260" cy="110" r="2"/>
-          <circle class="dot" cx="508" cy="50" r="2"/>
-          <circle class="dot" cx="508" cy="150" r="2"/>
+          <circle class="dot" cx="508" cy="45" r="2"/>
+          <circle class="dot" cx="508" cy="155" r="2"/>
         </svg>
       </div>
 
-      <div class="section-rule"><span class="num">§ 01</span><span>The problem</span></div>
-      <h2>The problem</h2>
-      <p>A real estate portfolio running on a mix of QuickBooks, email, phone calls, and a few SaaS tools — with no agent layer and no integration. Steve and his ops staff handle everything manually. The cost of each manual decision compounds across thousands of transactions per year.</p>
-
       <h2>What I'm building</h2>
       <ul>
-        <li><strong>Tenant management agent.</strong> Routine tenant communication, lease cycle reminders, maintenance request triage.</li>
-        <li><strong>Operations + accounting agents.</strong> Invoicing cycles, billing follow-up, accounting reconciliation.</li>
-        <li><strong>Same architectural principles as Dexpert.</strong> Complexity server-side, lean LLM calls, real workflows replaced — not augmented with another dashboard nobody opens.</li>
+        <li><strong>Tenant-facing agents.</strong> Billing cycles, payment reminders, routine tenant communication, lease cycle handling, maintenance request triage.</li>
+        <li><strong>Building-side agents.</strong> Accounting reconciliation, tax document prep, vendor management, spend analytics, cash-flow and occupancy reporting.</li>
+        <li><strong>Shared ops core.</strong> The accounting / ledger / financial ops layer is shared across all 10 properties. Build once, deploy across the portfolio, improve everyone at once.</li>
       </ul>
 
       <h2>Status</h2>
-      <p><span class="status-pill">In progress</span></p>
-      <p>I'll update this page with concrete numbers once the system has been running long enough to mean something. I'm not going to invent metrics for a deployment that's three months old.</p>
+      <p><span class="status-pill">In active deployment</span></p>
+      <p>I'll update this page with concrete numbers once the system has been running long enough to mean something. I'm not going to invent metrics for a deployment this young.</p>
     `,
     related: ['before-you-pay-for-ai'],
   },
 
-  'rooter-man': {
-    kicker: '§ 01.C · WORK',
-    title: 'Rooter <em>Man</em>',
-    sub: 'plumbing / drain franchise',
-    meta: [
-      ['CLIENT', "Rooter Man · Steve's franchise"],
-      ['ROLE', 'Independent · architect &amp; builder'],
-      ['STATUS', 'In active deployment'],
-      ['YEARS', '2025 → ongoing'],
-    ],
-    body: `
-      <p class="lede">Parallel deployment at Rooter Man — Steve's plumbing and drain service franchise. Same operational scaffolding as the real estate work, with a sales and lead-gen layer on top.</p>
-
-      <div class="metric-grid">
-        <div class="metric"><span class="m-num">01</span><div class="m-val">SHARED</div><div class="m-label">Ops core<br>w/ CRE deploy</div></div>
-        <div class="metric"><span class="m-num">02</span><div class="m-val">+SALES</div><div class="m-label">Lead gen<br>layer on top</div></div>
-        <div class="metric"><span class="m-num">03</span><div class="m-val">24/7</div><div class="m-label">Inbound call<br>qualification</div></div>
-        <div class="metric"><span class="m-num">04</span><div class="m-val">2025</div><div class="m-label">Active<br>deployment</div></div>
-      </div>
-
-      <div class="section-rule"><span class="num">§ 01</span><span>The problem</span></div>
-      <h2>The problem</h2>
-      <p>A service business that lives or dies by inbound call response time and quote follow-up. Manual handling of leads means dropped calls, missed quotes, and ops staff buried in scheduling friction during peak hours.</p>
-
-      <h2>What I'm building</h2>
-      <ul>
-        <li><strong>Operations + accounting agents.</strong> Same ops backbone as the CRE work — invoicing, billing follow-up, accounting reconciliation.</li>
-        <li><strong>Sales + lead gen agents.</strong> Qualifying inbound calls, scheduling jobs, following up on quotes, recovering missed-call revenue.</li>
-        <li><strong>Architectural reuse.</strong> Core ops infrastructure is shared across Steve's portfolio. Build once, deploy across multiple businesses, improve everyone at once.</li>
-      </ul>
-
-      <h2>Status</h2>
-      <p><span class="status-pill">In progress</span></p>
-      <p>Same rule as the CRE page: no fabricated metrics. I'll write up the actual numbers when they exist.</p>
-    `,
-    related: ['multi-agent-lessons'],
-  },
-
   'night-manager': {
-    kicker: '§ 01.D · WORK',
+    kicker: '§ 01.C · WORK',
     title: 'Night <em>Manager</em>',
     sub: 'autonomous marketing OS',
     meta: [
       ['SITE', '<a class="inline-link" href="https://nightmanager.xyz" target="_blank" rel="noopener">nightmanager.xyz</a>'],
       ['ROLE', 'Founder · operator'],
-      ['STATUS', 'Live · paying clients'],
-      ['YEARS', '2024 → ongoing'],
+      ['STATUS', 'Live · 9+ paying clients'],
+      ['YEARS', 'Feb 2026 → ongoing'],
     ],
     body: `
-      <p class="lede">Night Manager is an autonomous marketing OS that delivers qualified leads to small businesses every morning. It currently runs for <span class="placeholder">[CLIENT_COUNT_VERTICALS]</span>.</p>
+      <p class="lede">Night Manager is an autonomous marketing OS I run on the side. Every morning, clients receive a qualified lead batch by email — sourced, scored, and de-duplicated overnight while they sleep. Launched February 2026, currently running for 9+ small businesses across multiple verticals. <strong>2.3M+ leads scanned and qualified to date.</strong></p>
+
+      <div class="metric-grid">
+        <div class="metric"><span class="m-num">01</span><div class="m-val">2.3M<em>+</em></div><div class="m-label">Leads scanned<br>and qualified</div></div>
+        <div class="metric"><span class="m-num">02</span><div class="m-val">9<em>+</em></div><div class="m-label">Paying clients<br>multiple verticals</div></div>
+        <div class="metric"><span class="m-num">03</span><div class="m-val">EMAIL</div><div class="m-label">Daily delivery<br>each morning</div></div>
+        <div class="metric"><span class="m-num">04</span><div class="m-val">FEB <em>'26</em></div><div class="m-label">Launched<br>still scaling</div></div>
+      </div>
 
       <div class="schematic">
         <span class="schematic-label"><strong>FIG.01</strong>delivery cycle · 24h loop · per-client outputs on shared backbone</span>
@@ -1199,7 +1433,7 @@ const CASE_STUDIES = {
           <!-- outputs -->
           <rect class="node" x="490" y="30" width="180" height="36"/>
           <text x="580" y="49" text-anchor="middle">MORNING LEAD BATCH</text>
-          <text class="sub" x="580" y="61" text-anchor="middle">07:00 local · per client</text>
+          <text class="sub" x="580" y="61" text-anchor="middle">email · per client</text>
 
           <rect class="node" x="490" y="82" width="180" height="36"/>
           <text x="580" y="101" text-anchor="middle">CONTENT ENGINE</text>
@@ -1207,7 +1441,7 @@ const CASE_STUDIES = {
 
           <rect class="node" x="490" y="134" width="180" height="36"/>
           <text x="580" y="153" text-anchor="middle">REPORTING DIGEST</text>
-          <text class="sub" x="580" y="165" text-anchor="middle">weekly · slack/email</text>
+          <text class="sub" x="580" y="165" text-anchor="middle">weekly · email</text>
 
           <!-- flows in -->
           <line class="flow" x1="210" y1="48" x2="280" y2="95"/>
@@ -1225,13 +1459,13 @@ const CASE_STUDIES = {
 
       <h2>What it does</h2>
       <ul>
-        <li><strong>Daily morning lead delivery.</strong> Clients wake up to a fresh batch of qualified leads.</li>
-        <li><strong>Per-client content engine</strong> running on a shared agent backbone.</li>
-        <li><strong>Architectural call-out:</strong> every client gets their own credentials and integrations, but the core infrastructure is shared. Cheaper to run, easier to improve everyone at once.</li>
+        <li><strong>Email-delivered morning lead batch.</strong> Clients wake up to a fresh, qualified set of leads in their inbox — no dashboard to log into, no app to check.</li>
+        <li><strong>Per-client content engine</strong> on a shared agent backbone. Every client gets their own credentials and integrations; the core infrastructure is shared.</li>
+        <li><strong>Why that matters:</strong> shared infra is cheaper to run and easier to improve. A capability gain ships to every client at once.</li>
       </ul>
 
       <h2>Why I built it</h2>
-      <p>I'd been telling vendors <em>"stop selling me dashboards, give me clean data and tools"</em> for months. Night Manager is the inverse — it's the agent-native version of marketing software, for businesses that don't have an in-house engineer to demand clean tooling for them.</p>
+      <p>I'd been telling software vendors <em>"stop selling me dashboards, give me clean data and tools"</em> for months. Night Manager is the inverse — it's the agent-native version of marketing software, for businesses that don't have an in-house engineer to demand clean tooling for them.</p>
 
       <h2>More</h2>
       <p>I keep the product story over at <a class="inline-link" href="https://nightmanager.xyz" target="_blank" rel="noopener">nightmanager.xyz</a> — no point duplicating it here.</p>
@@ -1383,7 +1617,7 @@ function homepage() {
     <section class="section" id="work">
       <div class="container">
         <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 01</span> &nbsp; Selected Work · Built with AI</span></div>
-        <h2 class="section-title reveal">Four projects. <em>One</em> operator.</h2>
+        <h2 class="section-title reveal">Three builds. <em>One</em> operator.</h2>
         <div class="work-grid">
           ${WORK.map((w, i) => `
             <a class="case-card reveal" href="#/work/${w.slug}" data-link style="transition-delay:${i * 70}ms">
@@ -1407,11 +1641,11 @@ function homepage() {
     <section class="section" id="about">
       <div class="container">
         <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 02</span> &nbsp; About</span></div>
-        <h2 class="section-title reveal">Senior <em>practitioner</em>, not a generalist.</h2>
+        <h2 class="section-title reveal">Why I'd rather <em>build</em> the system than <em>buy</em> the dashboard.</h2>
         <div class="about-grid">
           <div class="about-body reveal">
-            <p>I lead <em>AI &amp; Data Solutions</em> at Dexerto, where I built and run Dexpert — a multi-agent assistant used daily across sales, ops, and editorial.</p>
-            <p>On the side I run <em>Night Manager</em>, an autonomous marketing OS delivering qualified leads to 9+ small businesses every morning. I'm also deploying agents at my uncle Steve's commercial real estate company and his Rooter Man franchise — operational backbone, not chatbot novelty.</p>
+            <p>Twelve years in data — analyst, manager, leading data engineering teams to build software products. The last three of those have been about <em>deploying AI</em> in production at companies that actually use it.</p>
+            <p>At Dexerto I lead <em>AI &amp; Data Solutions</em>, where I built and run Dexpert — a multi-agent platform used daily by a 100+ person team across every department. On the side I run <em>Night Manager</em>, an autonomous marketing OS serving 9+ small businesses. I'm also deploying agents at my uncle Steve's commercial real estate portfolio — operational backbone, not chatbot novelty.</p>
             <p>I'm vendor-skeptical and agent-first. Most "AI-empowered" software still treats humans as the primary user. That's the wrong assumption for the next ten years, and most of what I write publicly is about <em>what changes</em> when you flip it.</p>
             <p>Based in Toronto. Reachable below.</p>
           </div>
@@ -1428,8 +1662,8 @@ function homepage() {
             </div>
             <div class="info-card reveal" style="transition-delay:.19s">
               <div class="label">CONSULTING</div>
-              <div class="v1">Commercial RE · Rooter Man</div>
-              <div class="v2">Operational agents · 2025 → now</div>
+              <div class="v1">Commercial Real Estate</div>
+              <div class="v2">Operational agents · 2026 → now</div>
             </div>
             <div class="info-card reveal" style="transition-delay:.26s">
               <div class="label">BASED IN</div>
@@ -1441,9 +1675,60 @@ function homepage() {
       </div>
     </section>
 
+    <section class="section" id="career">
+      <div class="container">
+        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 03</span> &nbsp; Career · The road here</span></div>
+        <h2 class="section-title reveal">A career in <em>four chapters</em>.</h2>
+        <div class="career-timeline reveal">
+          <div class="career-grid">
+            <div class="career-chapter">
+              <div class="career-dates">2014 — 2017</div>
+              <div class="career-title">Foundation in <em>Sydney</em>.</div>
+              <div class="career-loc">Sydney · Boston</div>
+              <div class="career-desc">Started a media company at 21 — Snapchat analytics for Comic Con, Red Bull, Accor, Ogilvy. Built a team of six. Raised funding to turn it into an app, moved to Boston to develop it. Project failed; got into early-stage venture, helping companies with go-to-market and brand positioning.</div>
+              <div class="career-stats">
+                <div class="career-stat"><span class="stat-num">$60K</span><span class="stat-lbl">raised · first venture</span></div>
+                <div class="career-stat"><span class="stat-num">6</span><span class="stat-lbl">person team at 21</span></div>
+              </div>
+            </div>
+            <div class="career-chapter">
+              <div class="career-dates">2017 — 2020</div>
+              <div class="career-title"><em>Slash 2</em> · esports data.</div>
+              <div class="career-loc">Detroit · Michigan</div>
+              <div class="career-desc">Founded Slash 2 — a dashboard product collecting, cleaning, and surfacing data for esports businesses. Also offered white-glove consulting and data services for influencer campaigns. Solo founder turned operator; raised capital, hired a small team, learned what dashboards do and don't actually solve.</div>
+              <div class="career-stats">
+                <div class="career-stat"><span class="stat-num">$250K</span><span class="stat-lbl">raised · founder</span></div>
+                <div class="career-stat"><span class="stat-num">3yrs</span><span class="stat-lbl">building data tooling</span></div>
+              </div>
+            </div>
+            <div class="career-chapter">
+              <div class="career-dates">2020 — 2023</div>
+              <div class="career-title">Built data orgs at <em>scale</em>.</div>
+              <div class="career-loc">Miami · Florida</div>
+              <div class="career-desc">Head of Data &amp; Analytics at Misfits Gaming Group (League of Legends, Overwatch League, Call of Duty League). Took the function from a small partnership-data role to a department serving the whole company. In parallel, co-founded Block Born — a tournament platform on Tezos.</div>
+              <div class="career-stats">
+                <div class="career-stat"><span class="stat-num">$3M</span><span class="stat-lbl">raised · Block Born</span></div>
+                <div class="career-stat"><span class="stat-num">3yrs</span><span class="stat-lbl">leading data &amp; analytics</span></div>
+              </div>
+            </div>
+            <div class="career-chapter">
+              <div class="career-dates">2024 — <em>now</em></div>
+              <div class="career-title"><em>Dexerto</em> · data → AI strategy.</div>
+              <div class="career-loc">Toronto · Ontario</div>
+              <div class="career-desc">Joined in a small data role serving commercial. Grew into Sr Manager, AI &amp; Data Solutions — leading data work across every department and owning AI strategy. Built and operate Dexpert, the multi-agent platform 100+ people use daily.</div>
+              <div class="career-stats">
+                <div class="career-stat"><span class="stat-num">100+</span><span class="stat-lbl">team using Dexpert</span></div>
+                <div class="career-stat"><span class="stat-num">All</span><span class="stat-lbl">departments served</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="notes">
       <div class="container">
-        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 03</span> &nbsp; Notes · In the open</span></div>
+        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 04</span> &nbsp; Notes · In the open</span></div>
         <h2 class="section-title reveal">What I'm <em>learning</em> out loud.</h2>
         <div class="notes-list">
           ${NOTES.map((n, i) => `
@@ -1462,7 +1747,7 @@ function homepage() {
 
     <section class="section" id="contact" style="padding-bottom:80px">
       <div class="container">
-        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 04</span> &nbsp; Contact</span></div>
+        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 05</span> &nbsp; Contact</span></div>
         <h2 class="section-title reveal">Quiet inbox. <em>Fast</em> reply.</h2>
         <div class="contact-block reveal">
           <a class="contact-line" href="mailto:pazos.will@gmail.com">pazos.will@gmail.com →</a>
@@ -1569,6 +1854,7 @@ function render() {
     html = notePage(hash.replace('#/notes/', '')); active = 'notes';
   } else if (hash.startsWith('#about')) { html = homepage(); active = 'about'; isHome = true; }
   else if (hash.startsWith('#work')) { html = homepage(); active = 'work'; isHome = true; }
+  else if (hash.startsWith('#career')) { html = homepage(); active = 'career'; isHome = true; }
   else if (hash.startsWith('#notes')) { html = homepage(); active = 'notes'; isHome = true; }
   else if (hash.startsWith('#contact')) { html = homepage(); active = 'contact'; isHome = true; }
   else { html = homepage(); isHome = true; }
@@ -1651,7 +1937,7 @@ document.addEventListener('click', (e) => {
 // nav scroll spy
 window.addEventListener('scroll', () => {
   if (location.hash.startsWith('#/')) return;
-  const sections = ['work', 'about', 'notes', 'contact'];
+  const sections = ['work', 'about', 'career', 'notes', 'contact'];
   let cur = null;
   for (const id of sections) {
     const el = document.getElementById(id);
