@@ -1001,7 +1001,8 @@
       <a href="#about" data-anchor="about"><span class="num">02</span>About</a>
       <a href="#career" data-anchor="career"><span class="num">03</span>Career</a>
       <a href="#notes" data-anchor="notes"><span class="num">04</span>Notes</a>
-      <a href="#contact" class="nav-contact" data-anchor="contact"><span class="num">05</span>Contact</a>
+      <a href="#speaking" data-anchor="speaking"><span class="num">05</span>Speaking</a>
+      <a href="#contact" class="nav-contact" data-anchor="contact"><span class="num">06</span>Contact</a>
     </div>
   </div>
 </nav>
@@ -1017,7 +1018,7 @@ const WORK = [
     titleHTML: 'Dex<em>pert</em>',
     titlePlain: 'Dexpert',
     short: 'Dex<em>pert</em>',
-    desc: "Slack-native multi-agent assistant used daily by a 100+ person team at Dexerto. Solves data problems, builds automated reports, and supports every department from sales to editorial. Token spend per query down 85%+.",
+    desc: "Dexerto's internal AI assistant, now an MCP server that ~70 staff call 10,000+ times a week to build their own dashboards, reports and one-pagers. Designed with our engineering team. Token spend per query down 85%+.",
     metric: '↓ 85% TOKENS',
     status: 'LIVE',
     minRead: '6',
@@ -1116,14 +1117,14 @@ const CASE_STUDIES = {
     meta: [
       ['ROLE', 'Sr Manager · AI &amp; Data'],
       ['ORG', 'Dexerto'],
-      ['STATUS', 'Live · 100+ team using daily'],
+      ['STATUS', 'Live · ~70 users · 10K+ calls a week'],
       ['YEARS', '2024 → ongoing'],
     ],
     body: `
-      <p class="lede">Dexpert is the internal AI platform I built and run at Dexerto. It started as a Slack bot answering basic data questions and grew into a multi-agent system used daily by a <strong>100+ person team across every department</strong> — sales, account management, creative strategy, editorial, finance, ops. It solves data problems, builds automated reports, runs scheduled jobs, and handles the kind of cross-system synthesis that used to take a person hours.</p>
+      <p class="lede">Dexpert is the internal AI platform I designed and lead at Dexerto, built with our engineering team. It started as a Slack bot and web app answering basic data questions for about 25 people. In June 2026 we moved it to an MCP server, and it now has <strong>~70 users across 6 departments making 10,000+ calls a week</strong>, mostly people who don't write code: sales, account management, creative strategy, editorial, finance, ops. It solves data problems, builds automated reports, runs scheduled jobs, and handles the kind of cross-system synthesis that used to take a person hours.</p>
 
       <div class="metric-grid">
-        <div class="metric"><span class="m-num">01</span><div class="m-val">100<em>+</em></div><div class="m-label">Team using<br>daily</div></div>
+        <div class="metric"><span class="m-num">01</span><div class="m-val">10K<em>+</em></div><div class="m-label">MCP calls<br>a week</div></div>
         <div class="metric"><span class="m-num">02</span><div class="m-val">85<em>%</em></div><div class="m-label">Token spend<br>cut on routing</div></div>
         <div class="metric"><span class="m-num">03</span><div class="m-val">20<em>+</em></div><div class="m-label">Atomic skills<br>multi-use tools</div></div>
         <div class="metric"><span class="m-num">04</span><div class="m-val">24<em>/</em>7</div><div class="m-label">Always-on<br>reactive + proactive</div></div>
@@ -1134,7 +1135,7 @@ const CASE_STUDIES = {
       <p>Editorial, sales, and ops teams were spending hours per week pulling the same reports, chasing campaign context across HubSpot / Asana / Google Sheets, and trying to remember whether an article had already been published on a topic. The bottleneck wasn't intelligence — it was retrieval and synthesis.</p>
 
       <div class="section-rule"><span class="num">§ 02</span><span>Architecture</span></div>
-      <h2>What I built</h2>
+      <h2>What we built</h2>
       <div class="schematic">
         <span class="schematic-label"><strong>FIG.01</strong>system architecture · top-down flow · self-improving loops</span>
         <svg class="schematic-svg tall" viewBox="0 0 720 880" preserveAspectRatio="xMidYMid meet">
@@ -1301,7 +1302,8 @@ const CASE_STUDIES = {
       <div class="section-rule"><span class="num">§ 04</span><span>Where it landed</span></div>
       <h2>Where it landed</h2>
       <ul>
-        <li>100+ team members using it daily, across every department from sales to editorial.</li>
+        <li>~70 users across 6 departments and 10,000+ MCP calls a week. Our engineers set up and host the MCP server and handled security; I own the design, the eval suite, the skills library, rollout and training.</li>
+        <li>Since the rollout, staff build their own dashboards, client one-pagers and outreach instead of requesting bespoke tools, and sales win rate is up 15%.</li>
         <li>Used for everything from <em>"have we posted about X"</em> to <em>"what's the audience overlap between these campaigns."</em></li>
         <li>Replaced multiple manual reporting workflows that used to eat hours of each week.</li>
         <li>Token spend per query dropped <strong>85%+</strong> after the routing rewrite.</li>
@@ -1644,10 +1646,10 @@ function homepage() {
         <h2 class="section-title reveal">Why I'd rather <em>build</em> the system than <em>buy</em> the dashboard.</h2>
         <div class="about-grid">
           <div class="about-body reveal">
-            <p>Twelve years in data — analyst, manager, leading data engineering teams to build software products. The last three of those have been about <em>deploying AI</em> in production at companies that actually use it.</p>
-            <p>At Dexerto I lead <em>AI &amp; Data Solutions</em>, where I built and run Dexpert — a multi-agent platform used daily by a 100+ person team across every department. On the side I run <em>Night Manager</em>, an autonomous marketing OS serving 9+ small businesses. I'm also deploying agents at my uncle Steve's commercial real estate portfolio — operational backbone, not chatbot novelty.</p>
+            <p>Eight-plus years in data and analytics: analyst, manager, and product lead working alongside engineering teams to build software products. The last three of those have been about <em>deploying AI</em> in production at companies that actually use it.</p>
+            <p>At Dexerto I lead <em>AI &amp; Data Solutions</em>, where I designed and lead Dexpert, an AI assistant our engineering team and I moved to an MCP server that ~70 staff now use across 6 departments. On the side I run <em>Night Manager</em>, an autonomous marketing OS serving 9+ small businesses. I'm also deploying agents at my uncle Steve's commercial real estate portfolio — operational backbone, not chatbot novelty.</p>
             <p>I'm vendor-skeptical and agent-first. Most "AI-empowered" software still treats humans as the primary user. That's the wrong assumption for the next ten years, and most of what I write publicly is about <em>what changes</em> when you flip it.</p>
-            <p>Based in Toronto. Reachable below.</p>
+            <p>Based in Sudbury, Ontario. Reachable below.</p>
           </div>
           <div class="about-side">
             <div class="info-card reveal" style="transition-delay:.05s">
@@ -1667,7 +1669,7 @@ function homepage() {
             </div>
             <div class="info-card reveal" style="transition-delay:.26s">
               <div class="label">BASED IN</div>
-              <div class="v1">Toronto, ON</div>
+              <div class="v1">Sudbury, ON</div>
               <div class="v2">Reachable via email or LinkedIn</div>
             </div>
           </div>
@@ -1714,10 +1716,10 @@ function homepage() {
             <div class="career-chapter">
               <div class="career-dates">2024 — <em>now</em></div>
               <div class="career-title"><em>Dexerto</em> · data → AI strategy.</div>
-              <div class="career-loc">Toronto · Ontario</div>
-              <div class="career-desc">Joined in a small data role serving commercial. Grew into Sr Manager, AI &amp; Data Solutions — leading data work across every department and owning AI strategy. Built and operate Dexpert, the multi-agent platform 100+ people use daily.</div>
+              <div class="career-loc">Sudbury · Ontario</div>
+              <div class="career-desc">Joined in a small data role serving commercial. Grew into Sr Manager, AI &amp; Data Solutions — leading data work across every department and owning AI strategy. Designed and lead Dexpert, the AI assistant ~70 staff now use through our MCP server.</div>
               <div class="career-stats">
-                <div class="career-stat"><span class="stat-num">100+</span><span class="stat-lbl">team using Dexpert</span></div>
+                <div class="career-stat"><span class="stat-num">10K+</span><span class="stat-lbl">MCP calls a week</span></div>
                 <div class="career-stat"><span class="stat-num">All</span><span class="stat-lbl">departments served</span></div>
               </div>
             </div>
@@ -1745,9 +1747,33 @@ function homepage() {
       </div>
     </section>
 
+    <section class="section" id="speaking">
+      <div class="container">
+        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 05</span> &nbsp; Speaking · On the record</span></div>
+        <h2 class="section-title reveal">Talks, panels and <em>pitches</em>.</h2>
+        <div class="notes-list">
+          ${[
+            {date:'SXSW', title:'SXSW panel: blockchain gaming', excerpt:'Panelist on where gaming and blockchain meet.', href:'https://twitter.com/i/broadcasts/1vOxwyYLPwPGB'},
+            {date:'PODCAST', title:'The Tavern, Ep. 7: "Shark Tank of the Metaverse"', excerpt:'Pitched Block Born, our esports tournament platform on Tezos.', href:'https://rb.gy/i1sz00'},
+            {date:'TALK', title:'Tezos Commons', excerpt:'Block Born and esports on Tezos.', href:'https://rb.gy/suzac9'},
+            {date:'DEMO', title:'AI product demo', excerpt:'A walkthrough of an AI product build.', href:'https://rb.gy/1hbtvr'},
+          ].map((t, i) => `
+            <a class="note-row reveal" href="${t.href}" target="_blank" rel="noopener" style="transition-delay:${i * 60}ms">
+              <span class="date">${t.date}</span>
+              <div>
+                <div class="nrt">${t.title}</div>
+                <div class="nrx">${t.excerpt}</div>
+              </div>
+              <span class="read">WATCH <span class="arrow">↗</span></span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="contact" style="padding-bottom:80px">
       <div class="container">
-        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 05</span> &nbsp; Contact</span></div>
+        <div class="marker reveal"><span class="dash"></span><span><span class="num">§ 06</span> &nbsp; Contact</span></div>
         <h2 class="section-title reveal">Quiet inbox. <em>Fast</em> reply.</h2>
         <div class="contact-block reveal">
           <a class="contact-line" href="mailto:pazos.will@gmail.com">pazos.will@gmail.com →</a>
@@ -1761,7 +1787,7 @@ function homepage() {
         <div class="site-footer">
           <div>
             <div class="label">LOCATION</div>
-            <div class="val">Toronto, ON</div>
+            <div class="val">Sudbury, ON</div>
           </div>
           <div class="center">© 2026 — WP</div>
           <div class="right">
